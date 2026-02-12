@@ -34,7 +34,7 @@ def zip_mods():
 
 if __name__ == "__main__":  
     # Name of the mod Folder in your Project.
-    mod_dir = "CharacterToReplace"
+    mod_dir = "Grandchampy"
     
     # Name of the "content" folder that is loaded by Obeliskial Content
     # I typically have this as the same as the mod_dir, but feel free to change them

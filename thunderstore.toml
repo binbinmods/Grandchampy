@@ -3,10 +3,10 @@ schemaVersion = "0.1.0"
 
 [package]
 namespace = "Binbin"
-name = "CharacterToReplace"
+name = "Grandchampy"
 versionNumber = "0.1.0"
-description = "Hero Mod for CharacterToReplace, the SubclassToReplace. ..."
-websiteUrl = "https://github.com/binbinmods/CharacterToReplace"
+description = "Hero Mod for Grandchampy, the Wizened. a beaver warrior/mage specialized in thorns, chill, and block."
+websiteUrl = "https://github.com/binbinmods/Grandchampy"
 containsNsfwContent = false
 
 [package.dependencies]
@@ -20,7 +20,7 @@ readme = "./README.md"
 outdir = "./build"
 
 [[build.copy]]
-source = "./CharacterToReplace"
+source = "./Grandchampy"
 target = ""
 
 

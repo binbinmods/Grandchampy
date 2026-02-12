@@ -1,0 +1,15 @@
+{
+    "BaseSkin": true,
+    "PerkLevel": 0,
+    "SkinGO": "skingrandchampy",
+    "SkinID": "wizenedbase",
+    "SkinName": "Default",
+    "SkinOrder": 0,
+    "SkinSubclass": "wizened",
+    "Sku": "",
+    "SpritePortrait": "grandchampyPortrait",
+    "SpritePortraitGrande": "grandchampyPortraitGrande",
+    "SpriteSilueta": "grandchampySilueta",
+    "SpriteSiluetaGrande": "grandchampySiluetaGrande",
+    "SteamStat": ""
+}

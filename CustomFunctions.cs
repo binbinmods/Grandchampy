@@ -7,12 +7,13 @@ using Obeliskial_Essentials;
 using System.IO;
 using static UnityEngine.Mathf;
 using UnityEngine.TextCore.LowLevel;
-using static CharacterToReplace.Plugin;
+using static Grandchampy.Plugin;
 using System.Collections.ObjectModel;
 using BepInEx;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
-namespace CharacterToReplace
+namespace Grandchampy
 {
     public class CustomFunctions
     {
@@ -54,7 +55,7 @@ namespace CharacterToReplace
             _target.ModifyHp(_hp);
             CastResolutionForCombatText _cast = new CastResolutionForCombatText();
             _cast.heal = _hp;
-            if ((Object)_target.HeroItem != (Object)null)
+            if ((UnityEngine.Object)_target.HeroItem != (Object)null)
             {
                 _target.HeroItem.ScrollCombatTextDamageNew(_cast);
                 EffectsManager.Instance.PlayEffectAC("healimpactsmall", true, _target.HeroItem.CharImageT, false);

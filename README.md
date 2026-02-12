@@ -1,24 +1,24 @@
-# CharacterToReplace, the SubclassToReplace
+# Grandchampy, the Wizened
 
-A hero mod, introducing CharacterToReplace, a ...
+A hero mod, introducing Grandchampy, a beaver warrior/mage specialized in thorns, chill, block and being an awesome beaver!
 
-This character was designed by @designer.
+This character was inspired by and designed in part by @gchero.
 
-This currently does not include any events or quests related to CharacterToReplace other than those available to all heroes or all heroes of a specific class.
+This currently does not include any events or quests related to Grandchampy other than those available to all heroes or all heroes of a specific class.
 
 A couple of notes:
 
 ## Notes:
 
 - I understand that things are going to be janky at times, and there are definitely bugs that will be worked out
-- **What to do if CharacterToReplace is not unlocked:** Due to some jankiness of the way the code works, CharacterToReplace is unlocked only for the profile that is open when you launch the game (and for new profiles). So if they aren't unlocked in the correct profile, switch to that profile, close the game and re-open it and they will be unlocked. I'll fix this in the future, but most people won't notice it. You can also just use the profile editor to fix it.
-- There are **no character events** for CharacterToReplace at this time beyond the ones that are available to all characters of a given class (such as pet trainers or healers being able to remove cards at Rest areas).
+- **What to do if Grandchampy is not unlocked:** Due to some jankiness of the way the code works, Grandchampy is unlocked only for the profile that is open when you launch the game (and for new profiles). So if they aren't unlocked in the correct profile, switch to that profile, close the game and re-open it and they will be unlocked. I'll fix this in the future, but most people won't notice it. You can also just use the profile editor to fix it.
+- There are **no character events** for Grandchampy at this time beyond the ones that are available to all characters of a given class (such as pet trainers or healers being able to remove cards at Rest areas).
 
 This mod relies on [Obeliskial Content](https://across-the-obelisk.thunderstore.io/package/meds/Obeliskial_Content/).
 
-## CharacterToReplace Summary
+## Grandchampy Summary
 
-![Summary](https://raw.githubusercontent.com/binbinmods/CharacterToReplace/refs/heads/main/Assets/CharacterToReplaceSummary.png)
+![Summary](https://raw.githubusercontent.com/binbinmods/Grandchampy/refs/heads/main/Assets/GrandchampySummary.png)
 
 ## Installation (manual)
 
@@ -28,7 +28,7 @@ This mod relies on [Obeliskial Content](https://across-the-obelisk.thunderstore.
 4. Extract the archive into the game folder. Your `Across the Obelisk` folder should now contain a `BepInEx` folder and a `doorstop_libs` folder.
 5. Run the game. If everything runs correctly, you will see this mod in the list of registered mods on the main menu.
 6. Press F5 to open/close the Config Manager and F1 to show/hide mod version information.
-7. Note: I am not certain about these install instructions. In the worst case, just copy `com.binbin.CharacterToReplace.dll` into the `BepInEx\plugins` folder, and the _Character_ folder (the one with the subfolders containing the json files) into `BepInEx\config\Obeliskial_importing`
+7. Note: I am not certain about these install instructions. In the worst case, just copy `com.binbin.Grandchampy.dll` into the `BepInEx\plugins` folder, and the _Character_ folder (the one with the subfolders containing the json files) into `BepInEx\config\Obeliskial_importing`
 
 ## Installation (automatic)
 

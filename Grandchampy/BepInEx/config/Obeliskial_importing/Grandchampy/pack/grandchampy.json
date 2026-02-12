@@ -1,0 +1,15 @@
+{
+    "Card0": "wizeneddambreak",
+    "Card1": "spikedshield",
+    "Card2": "punch",
+    "Card3": "squall",
+    "Card4": "stockade",
+    "Card5": "",
+    "CardSpecial0": "",
+    "CardSpecial1": "",
+    "PackClass": "warrior",
+    "PackID": "grandchampy",
+    "PackName": "Grandchampy",
+    "PerkList": [],
+    "RequiredClass": "wizened"
+}

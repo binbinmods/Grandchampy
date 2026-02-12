@@ -6,8 +6,8 @@ import numpy as np
 import ast
 
 # Set the directory where the Excel file is located
-excel_file_name = "CharacterToReplace.xlsx"
-character_name = "CharacterToReplace"
+excel_file_name = "Grandchampy.xlsx"
+character_name = "Grandchampy"
 config = f"{character_name}/BepInEx/config/Obeliskial_importing/{character_name}"
 
 # This sets up the names of the directories for later.

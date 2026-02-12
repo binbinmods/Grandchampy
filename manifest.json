@@ -1,8 +1,8 @@
 {
-  "name": "CharacterToReplace_The_SubclassToReplace",
+  "name": "Grandchampy_The_Wizened",
   "version_number": "0.1.0",
-  "website_url": "https://github.com/binbinmods/CharacterToReplace",
-  "description": "New Hero Mod for CharacterToReplace, the SubclassToReplace. A new hero that specializes in x, y, and z",
+  "website_url": "https://github.com/binbinmods/Grandchampy",
+  "description": "New Hero Mod for Grandchampy, the Wizened. a beaver warrior/mage specialized in thorns, chill, and block.",
   "dependencies": [
     "meds-Obeliskial_Content-1.5.6",
     "meds-Obeliskial_Essentials-1.5.0"

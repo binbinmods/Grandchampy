@@ -4,16 +4,16 @@ using System.Collections.Generic;
 using System.Linq;
 using Obeliskial_Content;
 using UnityEngine;
-using static CharacterToReplace.CustomFunctions;
-using static CharacterToReplace.Plugin;
-using static CharacterToReplace.DescriptionFunctions;
-using static CharacterToReplace.CharacterFunctions;
+using static Grandchampy.CustomFunctions;
+using static Grandchampy.Plugin;
+using static Grandchampy.DescriptionFunctions;
+using static Grandchampy.CharacterFunctions;
 using System.Text;
 using TMPro;
 using Obeliskial_Essentials;
 using System.Data.Common;
 
-namespace CharacterToReplace
+namespace Grandchampy
 {
     [HarmonyPatch]
     internal class Traits
@@ -72,44 +72,59 @@ namespace CharacterToReplace
 
             if (_trait == trait0)
             {
-                // trait0:
+                // trait0: Thorns on you deal Cold Damage. 
                 LogDebug($"Handling Trait {traitId}: {traitName}");
-                _character.SetAuraTrait(_character, "evade", 1);
             }
 
 
             else if (_trait == trait2a)
             {
-                // trait2a
-                if (CanIncrementTraitActivations(traitId) && _castedCard.HasCardType(Enums.CardType.Defense))// && MatchManager.Instance.energyJustWastedByHero > 0)
+                // trait2a: When you play a Defense that costs energy Refund 1. Can be activated an additional time each turn for every 20 Chill on you. (Once per turn)
+                int bonusActivations = _character.EffectCharges("chill") / 20;
+                if (CanIncrementTraitActivations(_trait, bonusActivations: bonusActivations) && _castedCard.HasCardType(Enums.CardType.Defense) && MatchManager.Instance.energyJustWastedByHero > 0)
                 {
-                    LogDebug($"Handling Trait {traitId}: {traitName}");
-                    // _character?.ModifyEnergy(1);
-                    // DrawCards(1);
-                    IncrementTraitActivations(traitId);
+                    IncrementTraitActivations(_trait);
+                    GainEnergy(_character, 1);
+                    ApplyAuraCurseToAll("wet", 1, AppliesTo.Monsters, sourceCharacter: _character, useCharacterMods: true);
+                    IncrementTraitActivations(_trait);
                 }
+
             }
 
 
 
             else if (_trait == trait2b)
             {
-                // trait2b:
+                // trait2b: When you apply Chill, gain 1 Thorns 
                 LogDebug($"Handling Trait {traitId}: {traitName}");
+                if (_auxString == "chill" && _auxInt > 0)
+                {
+                    _target.SetAuraTrait(_character, "thorns", 1);
+                    DisplayTraitScroll(_character, traitData);
+                }
 
             }
 
             else if (_trait == trait4a)
             {
-                // trait 4a;
+                // trait 4a; On hit, apply 2 Wet. Wet increases Blunt and Cold damage by 1 per charge.
+                if (IsLivingNPC(_target))
+                {
+                    LogDebug($"Handling Trait {traitId}: {traitName}");
+                    _target.SetAuraTrait(_character, "wet", 2);
+                }
 
-                LogDebug($"Handling Trait {traitId}: {traitName}");
             }
 
             else if (_trait == trait4b)
             {
-                // trait 4b:
+                // trait 4b: At the start of your turn, apply Block equal to your Chill to all heroes.
                 LogDebug($"Handling Trait {traitId}: {traitName}");
+                int chillAmount = _character.EffectCharges("chill");
+                if (chillAmount > 0)
+                {
+                    ApplyAuraCurseToAll("block", chillAmount, AppliesTo.Heroes, sourceCharacter: _character, useCharacterMods: true);
+                }
             }
 
         }
@@ -147,24 +162,31 @@ namespace CharacterToReplace
             string traitOfInterest;
             switch (_acId)
             {
+                // trait0: Thorns on you deal Cold Damage rather than Piercing Damage.
+
                 // trait2a:
 
                 // trait2b:
 
-                // trait 4a;
+                // trait 4a;Wet on enemies increases Blunt and Cold damage by 1 per charge.
 
                 // trait 4b:
 
-                case "evasion":
-                    traitOfInterest = trait2a;
-                    if (IfCharacterHas(characterOfInterest, CharacterHas.Trait, traitOfInterest, AppliesTo.ThisHero))
+                case "wet ":
+                    traitOfInterest = trait4a;
+                    if (IfCharacterHas(characterOfInterest, CharacterHas.Trait, traitOfInterest, AppliesTo.Monsters))
                     {
+                        __result.IncreasedDamageReceivedType = Enums.DamageType.Blunt;
+                        __result.IncreasedDirectDamageReceivedPerStack = 1f;
+                        __result.IncreasedDamageReceivedType2 = Enums.DamageType.Cold;
+                        __result.IncreasedDirectDamageReceivedPerStack2 = 1f;
                     }
                     break;
-                case "stealth":
-                    traitOfInterest = trait2b;
-                    if (IfCharacterHas(characterOfInterest, CharacterHas.Trait, traitOfInterest, AppliesTo.Heroes))
+                case "thorns":
+                    traitOfInterest = trait0;
+                    if (IfCharacterHas(characterOfInterest, CharacterHas.Trait, traitOfInterest, AppliesTo.ThisHero))
                     {
+                        __result.DamageReflectedType = Enums.DamageType.Cold;
                     }
                     break;
             }
